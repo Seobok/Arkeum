@@ -15,6 +15,7 @@ MonoBehaviour:
   id: Dagger
   displayName: "\uB2E8\uAC80"
   sprite: {fileID: 21300000, guid: 6c44b03f310462345800ab829c7a5ca2, type: 3}
+  shopDescriptionSprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
   attackBonus: 1
   attackEditorMin: {x: -3, y: -3}
@@ -23,4 +24,4 @@ MonoBehaviour:
   attackOffsets:
   - {x: 1, y: 0}
   effects: []
-  timingChallenge: {fileID: 11400000, guid: 6d73e71c9f1049be932401b376275b2d, type: 2}
+  timingChallenge: {fileID: 11400000, guid: f51b47275e3a4ead9da98b5ef3fef3bb, type: 2}
