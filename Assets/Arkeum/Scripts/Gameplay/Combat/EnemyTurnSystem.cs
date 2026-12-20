@@ -46,6 +46,12 @@ namespace Arkeum.Production.Gameplay.Combat
                     continue;
                 }
 
+                if (enemy.SkipNextAction)
+                {
+                    enemy.SkipNextAction = false;
+                    continue;
+                }
+
                 bool isBoss = enemy.EnemyDefinition != null && enemy.EnemyDefinition.IsBoss;
                 if (isBoss && !runState.BossRoomEntered)
                 {

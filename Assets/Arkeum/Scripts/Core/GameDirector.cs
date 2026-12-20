@@ -528,6 +528,8 @@ namespace Arkeum.Production.Core
             }
 
             runState.CurrentFloor = nextFloor;
+            runState.Flames.Clear();
+            runState.MovedLastTurn = false;
             runState.CurrentFloorDefinition = nextFloorDefinition;
             runState.FloorExitUsed = false;
             runState.BossRoomEntered = false;

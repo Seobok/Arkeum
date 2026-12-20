@@ -604,7 +604,7 @@ namespace Arkeum.Production.Gameplay.Actors
             return enemy.PendingEnemyActionTurns >= requiredTurns;
         }
 
-        private static void ClearPreparation(ActorEntity enemy)
+        internal static void ClearPreparation(ActorEntity enemy)
         {
             enemy.PendingEnemyAction = EnemyActionType.None;
             enemy.PendingEnemyActionTurns = 0;

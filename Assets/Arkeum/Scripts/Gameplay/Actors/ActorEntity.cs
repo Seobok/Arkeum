@@ -27,6 +27,8 @@ namespace Arkeum.Production.Gameplay.Actors
         public Vector2Int PendingEnemyFacingDirection = Vector2Int.up;
         public List<Vector2Int> PendingBossAffectedCells = new List<Vector2Int>();
         public List<Vector2Int> ActiveBossWallCells = new List<Vector2Int>();
+        public int Resonance;
+        public bool SkipNextAction;
         public int BossTurnCount;
         public int LastSpaceCutTurn;
         public int BossAlignedTurnCount;

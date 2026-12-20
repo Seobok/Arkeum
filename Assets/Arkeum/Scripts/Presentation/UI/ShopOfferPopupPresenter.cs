@@ -131,6 +131,7 @@ namespace Arkeum.Production.Presentation.UI
 
                 itemDescImage.sprite = descriptionSprite;
                 itemDescImage.enabled = descriptionSprite != null;
+                WeaponFrameView.Bind(itemDescImage, descriptionSprite == offer.Weapon?.Sprite ? offer.Weapon?.Frame : null);
             }
         }
 

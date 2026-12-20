@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Arkeum.Production.Gameplay.Run
 {
+    public enum WeaponStyle { None, Jangdo, Spear, TwoHanded, Hwando, Cheolpyeon, Museon, Sinbangul, Hondeung }
+    public enum WeaponRarity { Common, Fine, Spirit, Divine }
+
     [CreateAssetMenu(fileName = "WeaponDefinition", menuName = "Arkeum/Weapon Definition")]
     public sealed class WeaponDefinition : ScriptableObject
     {
@@ -22,6 +25,13 @@ namespace Arkeum.Production.Gameplay.Run
         };
         [SerializeField] private List<WeaponEffectDefinition> effects = new List<WeaponEffectDefinition>();
         [SerializeField] private TimingChallengeDefinition timingChallenge;
+
+        [SerializeField] private WeaponStyle style;
+        [SerializeField] private WeaponRarity rarity;
+        [SerializeField] private Sprite[] frames;
+        public WeaponStyle Style => style;
+        public WeaponRarity Rarity => rarity;
+        public Sprite Frame => frames != null && (uint)rarity < frames.Length ? frames[(int)rarity] : null;
 
         public string Id => id;
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;

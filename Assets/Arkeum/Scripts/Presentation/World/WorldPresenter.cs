@@ -265,6 +265,31 @@ namespace Arkeum.Production.Presentation.World
                     1));
             }
 
+            if (CurrentRun != null)
+            {
+                if (actorRepository != null)
+                {
+                    foreach (var enemy in actorRepository.Actors)
+                    {
+                        if (!enemy.IsAlive || enemy.Resonance <= 0 || !IsRunCellVisible(enemy.GridPosition)) continue;
+                        for (int mark = 0; mark < enemy.Resonance; mark++)
+                        {
+                            var pip = viewFactory.CreateCell(markerRoot, enemy.GridPosition, null,
+                                new Color(1f, .76f, .22f), "Resonance", 16, .1f);
+                            pip.transform.position += new Vector3((mark - (enemy.Resonance - 1) * .5f) * .16f, -.42f);
+                            markerViews.Add(pip);
+                        }
+                    }
+                }
+
+                foreach (var flame in CurrentRun.Flames)
+                {
+                    if (IsRunCellVisible(flame.Cell))
+                        markerViews.Add(viewFactory.CreateCell(markerRoot, flame.Cell, null,
+                            new Color(.1f, .91f, .86f, .42f), "SpiritFlame", 2, .86f));
+                }
+            }
+
             // 무기 View
             for (int i = 0; i < map.WeaponSpawns.Count; i++)
             {
@@ -281,8 +306,8 @@ namespace Arkeum.Production.Presentation.World
                     GetWeaponTint(weaponSpawn.Weapon),
                     $"Weapon_{i}",
                     4);
-                // 무기 마크가 잘 안보여서 스케일 조절
-                weaponMark.transform.localScale = new Vector3(2, 2, 1);
+                weaponMark.transform.localScale = weaponSpawn.Weapon?.Frame != null
+                    ? Vector3.one : new Vector3(2, 2, 1);
                 markerViews.Add(weaponMark);
             }
 

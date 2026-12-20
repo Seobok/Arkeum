@@ -259,6 +259,7 @@ namespace Arkeum.Production.Infrastructure.Persistence
                     PendingEnemyFacingDirection = snapshot.PendingEnemyFacingDirection,
                     PendingBossAffectedCells = Copy(snapshot.PendingBossAffectedCells),
                     ActiveBossWallCells = Copy(snapshot.ActiveBossWallCells),
+                    Resonance = snapshot.Resonance,
                     BossTurnCount = snapshot.BossTurnCount,
                     LastSpaceCutTurn = snapshot.LastSpaceCutTurn,
                     BossAlignedTurnCount = snapshot.BossAlignedTurnCount,
@@ -283,6 +284,8 @@ namespace Arkeum.Production.Infrastructure.Persistence
             {
                 RunIndex = snapshot.RunIndex,
                 CurrentFloor = snapshot.CurrentFloor,
+                MovedLastTurn = snapshot.MovedLastTurn,
+                Flames = snapshot.Flames != null ? new List<SpiritFlame>(snapshot.Flames) : new List<SpiritFlame>(),
                 PlayerTurnCount = snapshot.PlayerTurnCount,
                 CurrentFloorDefinition = floorDefinition,
                 FloorExitUsed = snapshot.FloorExitUsed,
@@ -369,6 +372,8 @@ namespace Arkeum.Production.Infrastructure.Persistence
             {
                 RunIndex = runState.RunIndex,
                 CurrentFloor = runState.CurrentFloor,
+                MovedLastTurn = runState.MovedLastTurn,
+                Flames = runState.Flames != null ? new List<SpiritFlame>(runState.Flames) : new List<SpiritFlame>(),
                 PlayerTurnCount = runState.PlayerTurnCount,
                 FloorExitUsed = runState.FloorExitUsed,
                 BossRoomEntered = runState.BossRoomEntered,
@@ -482,6 +487,7 @@ namespace Arkeum.Production.Infrastructure.Persistence
                 PendingEnemyFacingDirection = actor.PendingEnemyFacingDirection,
                 PendingBossAffectedCells = Copy(actor.PendingBossAffectedCells),
                 ActiveBossWallCells = Copy(actor.ActiveBossWallCells),
+                Resonance = actor.Resonance,
                 BossTurnCount = actor.BossTurnCount,
                 LastSpaceCutTurn = actor.LastSpaceCutTurn,
                 BossAlignedTurnCount = actor.BossAlignedTurnCount,

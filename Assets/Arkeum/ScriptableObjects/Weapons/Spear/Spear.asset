@@ -13,8 +13,15 @@ MonoBehaviour:
   m_Name: Spear
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Gameplay.Run.WeaponDefinition
   id: Spear
-  displayName: "\uCC3D"
-  sprite: {fileID: 21300000, guid: ac6f57ca87f084d4e9beec43aee26b9f, type: 3}
+  displayName: 장창
+  sprite: {fileID: 21300000, guid: c263165ac32a4407ba673c22df3c61c4, type: 3}
+  style: 2
+  rarity: 0
+  frames:
+  - {fileID: 21300000, guid: 334be9ddfb4d489f838833835d0ee530, type: 3}
+  - {fileID: 21300000, guid: e9614c97ed4e4806a8192e60e58bae31, type: 3}
+  - {fileID: 21300000, guid: ed8d5edaf330444eb5fb3f1245701432, type: 3}
+  - {fileID: 21300000, guid: 5b99a3a31f7a4cd1aa4a682ec083111b, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
   attackBonus: 1
   attackEditorMin: {x: -3, y: -3}

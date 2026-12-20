@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Arkeum.Production.Gameplay.Run
 {
-    public sealed class RunController
+    public sealed partial class RunController
     {
         private readonly TurnSystem turnSystem;
         private readonly CombatSystem combatSystem;
@@ -137,7 +137,7 @@ namespace Arkeum.Production.Gameplay.Run
                 SetMessage(string.Empty);
             }
 
-            ConsumeTurn();
+            ConsumeTurn(moved: !teleportedByShopMarker);
             return PlayerActionResultType.Handled;
         }
 
@@ -219,30 +219,7 @@ namespace Arkeum.Production.Gameplay.Run
             }
 
             LastActionFeedback |= RunActionFeedback.PlayerAttacked;
-            for (int i = 0; i < attackContexts.Count; i++)
-            {
-                WeaponAttackContext attackContext = attackContexts[i];
-                ActorEntity enemy = attackContext?.Defender;
-                if (enemy == null || !enemy.IsAlive)
-                {
-                    continue;
-                }
-
-                // 데미지 계산
-                int damage = combatSystem.ResolvePlayerAttack(CurrentRun, CurrentRun.Player, enemy, attackContext);
-                if (damage > 0)
-                {
-                    damagedEnemyCells.Add(enemy.GridPosition);
-                    LastActionFeedback |= RunActionFeedback.EnemyDamaged;
-                }
-
-                // 공격한 적이 죽었을 때
-                if (!enemy.IsAlive)
-                {
-                    activeProfile?.AddGold(enemy.Gold);
-                    LastActionFeedback |= RunActionFeedback.EnemyDefeated;
-                }
-            }
+            ResolveWeaponHits(attackContexts);
 
             // 보스방일 때 모든 적이 죽었다면 문을 개방 
             TryClearBossRoomIfNeeded();
@@ -270,36 +247,20 @@ namespace Arkeum.Production.Gameplay.Run
                 return true;
             }
 
-            // 무기가 있을 때는 무기 범위 조사
-            for (int i = 0; i < weapon.AttackOffsets.Count; i++)
+            foreach (Vector2Int offset in weapon.AttackOffsets)
+                AddTarget(attackContexts, weapon, facing, offset);
+
+            // A lantern normally targets the second tile. Keep a contact strike if it is empty.
+            if (weapon.Style == WeaponStyle.Hondeung && attackContexts.Count == 0)
+                AddTarget(attackContexts, weapon, facing, Vector2Int.right);
+
+            if (CurrentRun.IsTimingModeEnabled && weapon.HasTimingChallenge)
             {
-                Vector2Int weaponOffset = weapon.AttackOffsets[i];
-                if (weaponOffset == Vector2Int.zero)
-                {
-                    continue;
-                }
-
-                // 바라보는 방향 기준으로 회전
-                Vector2Int targetOffset = weaponOffset;
-                if (weapon.RotateAttackByFacing)
-                {
-                    targetOffset = EnemyAttackPatternDefinition.RotateOffset(weaponOffset, facing);
-                }
-
-                // 공격범위 사이에 가로막는 벽이 있는지 확인 (정규 격자만 확인)
-                Vector2Int targetCell = CurrentRun.Player.GridPosition + targetOffset;
-                if (mapService.BlocksAttackBetween(CurrentRun.Player.GridPosition, targetCell))
-                {
-                    continue;
-                }
-
-                // 적이 있는지 확인 및 이미 공격중인 적인지 중복검사
-                if (actorRepository.TryGetEnemyAt(targetCell, out ActorEntity enemy) &&
-                    !ContainsDefender(attackContexts, enemy))
-                {
-                    // 성공시 attackContext 생성
-                    attackContexts.Add(BuildWeaponAttackContext(enemy, weapon, facing, weaponOffset));
-                }
+                if (weapon.Style == WeaponStyle.Spear)
+                    AddTarget(attackContexts, weapon, facing, new Vector2Int(3, 0));
+                if (weapon.Style == WeaponStyle.TwoHanded)
+                    for (int y = -1; y <= 1; ++y)
+                        AddTarget(attackContexts, weapon, facing, new Vector2Int(2, y));
             }
 
             return attackContexts.Count > 0;
@@ -349,6 +310,8 @@ namespace Arkeum.Production.Gameplay.Run
                 return;
             }
 
+            LastActionFeedback = RunActionFeedback.None;
+            damagedEnemyCells.Clear();
             SetMessage("You wait and listen.");
             ConsumeTurn();
         }
@@ -493,8 +456,10 @@ namespace Arkeum.Production.Gameplay.Run
             return false;
         }
 
-        private void ConsumeTurn()
+        private void ConsumeTurn(bool moved = false)
         {
+            CurrentRun.MovedLastTurn = moved;
+            TickFlames();
             turnSystem.ConsumePlayerAction(CurrentRun);
             enemyTurnSystem.ResolveEnemyTurn(CurrentRun, actorRepository.GetAliveEnemies(), mapService, actorRepository);
             ClearDefeatedBossPatternWalls();

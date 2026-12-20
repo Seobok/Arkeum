@@ -26,6 +26,8 @@ namespace Arkeum.Production.Infrastructure.Persistence
     {
         public int RunIndex;
         public int CurrentFloor;
+        public bool MovedLastTurn;
+        public System.Collections.Generic.List<SpiritFlame> Flames = new System.Collections.Generic.List<SpiritFlame>();
         public int PlayerTurnCount;
         public bool FloorExitUsed;
         public bool BossRoomEntered;
@@ -103,6 +105,7 @@ namespace Arkeum.Production.Infrastructure.Persistence
         public Vector2Int PendingEnemyFacingDirection;
         public List<Vector2Int> PendingBossAffectedCells = new List<Vector2Int>();
         public List<Vector2Int> ActiveBossWallCells = new List<Vector2Int>();
+        public int Resonance;
         public int BossTurnCount;
         public int LastSpaceCutTurn;
         public int BossAlignedTurnCount;

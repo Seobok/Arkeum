@@ -13,12 +13,27 @@ MonoBehaviour:
   m_Name: ShopCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Gameplay.Run.ShopCatalogDefinition
   entries:
-  - Weapon: {fileID: 11400000, guid: 40f26cd0bdd49294989e0a4a09f9ec84, type: 2}
-    Price: 3
-    Description: "\uB450 \uCE78 \uC804\uBC29\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4."
   - Weapon: {fileID: 11400000, guid: 21dd2760466112a44aebbc899378610d, type: 2}
     Price: 1
-    Description: "\uC778\uC811\uD55C \uD55C \uCE78\uC744 \uBE60\uB974\uAC8C \uACF5\uACA9\uD569\uB2C8\uB2E4."
+    Description: 만피 적 +1 · 일침 처치 시 추가타
+  - Weapon: {fileID: 11400000, guid: 40f26cd0bdd49294989e0a4a09f9ec84, type: 2}
+    Price: 3
+    Description: 직선 2칸 끝 +1 · 관혼격 3칸
   - Weapon: {fileID: 11400000, guid: 667b642424e5f9a48ab9aad183891e3e, type: 2}
     Price: 3
-    Description: "\uC804\uBC29 \uC138 \uBC29\uD5A5\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4."
+    Description: 가로 3칸 · 파산참 3×2칸
+  - Weapon: {fileID: 11400000, guid: 13f821e5089049b283af4e28ce8952a9, type: 2}
+    Price: 3
+    Description: 이동 후 +1 · 발도 후방 이동
+  - Weapon: {fileID: 11400000, guid: b74d990b3a92448f8d7854de2c1770eb, type: 2}
+    Price: 3
+    Description: 준비 중인 적 +1 · 뇌진격 기절
+  - Weapon: {fileID: 11400000, guid: 57be4d3645ad4bc886cea6b0f2e7d64a, type: 2}
+    Price: 3
+    Description: 부채꼴 밀기 · 귀풍 2칸 밀기
+  - Weapon: {fileID: 11400000, guid: 440449c118b04ac389f64c16df55a061, type: 2}
+    Price: 3
+    Description: 공명 축적 · 진혼곡 표식 폭발
+  - Weapon: {fileID: 11400000, guid: b28d677723b84da2832d6e7e7e861f3a, type: 2}
+    Price: 3
+    Description: 2칸 앞 잔불 · 백귀등화 십자

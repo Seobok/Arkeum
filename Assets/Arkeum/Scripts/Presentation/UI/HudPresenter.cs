@@ -451,6 +451,7 @@ namespace Arkeum.Production.Presentation.UI
                 {
                     weaponIconImage.sprite = weapon.Sprite;
                     weaponIconImage.color = weapon.Tint;
+                    WeaponFrameView.Bind(weaponIconImage, weapon.Frame);
                 }
             }
             else
