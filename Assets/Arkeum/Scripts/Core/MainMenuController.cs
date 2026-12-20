@@ -1,6 +1,7 @@
 using Arkeum.Production.Infrastructure.Settings;
 using Arkeum.Production.Infrastructure.Persistence;
 using Arkeum.Production.Presentation.UI;
+using Arkeum.Production.Presentation.Audio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,7 @@ namespace Arkeum.Production.Core
     {
         [SerializeField] private MainMenuPresenter presenter;
         [SerializeField] private SettingsMenuBinder settingsMenu;
+        [SerializeField] private MenuSoundscape soundscape;
         [SerializeField] private string gameSceneName = "GameScene";
         private bool transitionStarted;
 
@@ -41,7 +43,7 @@ namespace Arkeum.Production.Core
 
             if (settingsMenu != null)
             {
-                settingsMenu.BindBack(ShowMainMenu);
+                settingsMenu.BindBack(CloseSettings);
             }
         }
 
@@ -59,7 +61,13 @@ namespace Arkeum.Production.Core
             }
 
             SaveGameLaunchContext.Clear();
+            EnterGame();
+        }
+
+        private void EnterGame()
+        {
             transitionStarted = true;
+            soundscape?.PlayDeparture();
             presenter.PlayExitTransition(() => SceneManager.LoadSceneAsync(gameSceneName));
         }
 
@@ -88,19 +96,25 @@ namespace Arkeum.Production.Core
             }
 
             SaveGameLaunchContext.RequestLoad(slotNumber);
-            transitionStarted = true;
-            presenter.PlayExitTransition(() => SceneManager.LoadSceneAsync(gameSceneName));
+            EnterGame();
         }
 
         private void OpenSettings()
         {
             if (settingsMenu != null)
             {
+                soundscape?.PlaySettings(opening: true);
                 settingsMenu.Open();
                 return;
             }
 
             Debug.LogWarning("[MainMenuController] SettingsMenuBinder is not assigned.", this);
+        }
+
+        private void CloseSettings()
+        {
+            soundscape?.PlaySettings(opening: false);
+            ShowMainMenu();
         }
 
         private void ShowMainMenu()
@@ -141,7 +155,17 @@ namespace Arkeum.Production.Core
 
         private void QuitGame()
         {
+            if (transitionStarted) return;
+            transitionStarted = true;
             GameSettingsService.Save();
+            if (soundscape != null && soundscape.PlayFarewell())
+                presenter.PlayExitTransition(() => StartCoroutine(soundscape.FinishFarewell(ExitApplication)));
+            else
+                ExitApplication();
+        }
+
+        private static void ExitApplication()
+        {
             Application.Quit();
 
 #if UNITY_EDITOR
