@@ -3765,6 +3765,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84bc7ad6917644baad90da96886b6c45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Presentation.UI.ResultScreenPresenter
+  victory: {fileID: 21300000, guid: 9ca581382a4b4d5db3de2800b7cdd120, type: 3}
+  defeat: {fileID: 21300000, guid: 3321ca4c3935448984260574a145ad65, type: 3}
+  records: {fileID: 21300000, guid: 45d6f55a16ff498bb2fe50f7c2e53f1b, type: 3}
+  floorUnit: {fileID: 21300000, guid: 58d2503e6ddf47deb3fc2d50b35c67f1, type: 3}
+  hubButton: {fileID: 21300000, guid: 130b3343b6e24295895a5c4ea6b75c13, type: 3}
+  lowerFrame: {fileID: 21300000, guid: 3e776ffa641b44f89b60be4acd5f7240, type: 3}
+  sideFrame: {fileID: 21300000, guid: 55f27f014d994fa5af46155e084159c1, type: 3}
   resultCanvas: {fileID: 633596257}
   titleRoot: {fileID: 1729767081}
   turnCountRoot: {fileID: 1121610667}
