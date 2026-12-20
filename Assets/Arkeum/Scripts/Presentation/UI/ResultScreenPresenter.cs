@@ -25,6 +25,7 @@ namespace Arkeum.Production.Presentation.UI
         [SerializeField] private Transform continueButtonRoot;
 
         private Image illustration;
+        private ResultWeather weather;
         private RectTransform panel;
         private Rect lastSafeArea;
         private Vector2 lastSize;
@@ -63,7 +64,9 @@ namespace Arkeum.Production.Presentation.UI
                 BuildLayout();
             }
 
-            illustration.sprite = runState.EndReason == RunEndReason.Death ? defeat : victory;
+            bool lost = runState.EndReason == RunEndReason.Death;
+            illustration.sprite = lost ? defeat : victory;
+            weather.Play(lost);
             turnCountText.text = runState.PlayerTurnCount.ToString();
             highFloorText.text = runState.CurrentFloor.ToString();
             totalScoreText.text = (profile?.Gold ?? 0).ToString();
@@ -82,6 +85,12 @@ namespace Arkeum.Production.Presentation.UI
             shade.color = backdrop.color;
 
             illustration = AddArt("Outcome", victory, 0, 0, 665, 711);
+            weather = new GameObject("Weather", typeof(RectTransform), typeof(CanvasRenderer), typeof(ResultWeather)).GetComponent<ResultWeather>();
+            weather.gameObject.layer = panel.gameObject.layer;
+            weather.transform.SetParent(illustration.transform, false);
+            weather.rectTransform.anchorMin = Vector2.zero;
+            weather.rectTransform.anchorMax = Vector2.one;
+            weather.rectTransform.sizeDelta = Vector2.zero;
             AddArt("Records", records, 26, 707, 612, 284);
             AddArt("Floor Unit", floorUnit, 542, 823, 38, 48);
             AddArt("Left Edge", sideFrame, 0, 711, 23, 426);
