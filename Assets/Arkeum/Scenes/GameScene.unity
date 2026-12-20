@@ -448,18 +448,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1342054125}
     m_Modifications:
-    - target: {fileID: 828890525579034529, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 828890525579034529, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 828890525579034529, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1957997360968190622, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -540,56 +528,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3604413207549901287, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3867483440256174025, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4070770706283937592, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4600204257030734102, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4688306575010523850, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5096184684093723876, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5484778736521643353, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
       propertyPath: m_Name
       value: OptionPanel
       objectReference: {fileID: 0}
     - target: {fileID: 5484778736521643353, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
       propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6604907704054775365, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6629339976305524843, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8133125448065176276, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8133125448065176276, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8133125448065176276, guid: 18b6e9fe88963d7449ec434628acaa2d, type: 3}
-      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
