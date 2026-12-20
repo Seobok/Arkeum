@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd0f2e0e8c31dae4dba3ac877f7a477c, type: 3}
   m_Name: WorldVisualSet
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Presentation.World.WorldVisualSet
-  floorSprite: {fileID: 343247394, guid: cbfa85894397c144a9a0fb1ba6a53d9e, type: 3}
+  floorSprite: {fileID: -109840276, guid: 0beaa13e3671b4d439257ff5cc1ad9b9, type: 3}
+  floorVariantSprite: {fileID: -467509190, guid: 0beaa13e3671b4d439257ff5cc1ad9b9, type: 3}
+  floorVariantChance: 0.3
   floorTint: {r: 1, g: 1, b: 1, a: 1}
   wallSprite: {fileID: 0}
   wallTint: {r: 0.08, g: 0.08, b: 0.09, a: 1}

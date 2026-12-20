@@ -13,6 +13,7 @@ namespace Arkeum.Production.Presentation.UI
 
         [SerializeField] private Button startButton;
         [SerializeField] private Button loadButton;
+        [SerializeField] private Image continueLabel;
         [SerializeField] private Button settingButton;
         [SerializeField] private Button quitButton;
         private CanvasGroup canvasGroup;
@@ -77,6 +78,8 @@ namespace Arkeum.Production.Presentation.UI
         {
             SetButton(startButton, "New Game", true);
             SetButton(loadButton, "Continue", canContinue);
+            if (continueLabel != null)
+                continueLabel.color = canContinue ? new Color(1f, .94f, .82f) : Color.gray;
             SetButton(settingButton, "Settings", true);
             SetButton(quitButton, "Quit", true);
             Select(startButton);

@@ -220,10 +220,10 @@ namespace Arkeum.Production.Presentation.World
                 floorViews.Add(viewFactory.CreateCell(
                     floorRoot,
                     cell,
-                    GetFloorSprite(),
+                    GetFloorSprite(cell, map.RunFloor),
                     GetFloorTint(),
                     $"Cell_{cell.x}_{cell.y}",
-                    0));
+                    scale: 1f));
             }
         }
 
@@ -983,9 +983,24 @@ namespace Arkeum.Production.Presentation.World
             return CurrentRun == null || visibleCells.Contains(cell);
         }
 
-        private Sprite GetFloorSprite()
+        private Sprite GetFloorSprite(Vector2Int cell, int floor)
         {
-            return visualSet != null ? visualSet.FloorSprite : null;
+            if (visualSet == null) return null;
+            if (visualSet.FloorVariantSprite == null) return visualSet.FloorSprite;
+
+            // Mix coordinates independently of draw order and gameplay RNG.
+            unchecked
+            {
+                uint hash = (uint)floor * 0x9e3779b9u + (uint)cell.x * 73856093u + (uint)cell.y * 19349663u;
+                hash ^= hash >> 16;
+                hash *= 0x85ebca6bu;
+                hash ^= hash >> 13;
+                hash *= 0xc2b2ae35u;
+                hash ^= hash >> 16;
+                return (hash >> 8) < visualSet.FloorVariantChance * 16777216f
+                    ? visualSet.FloorVariantSprite
+                    : visualSet.FloorSprite;
+            }
         }
 
         private Color GetFloorTint()

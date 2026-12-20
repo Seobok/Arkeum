@@ -7,6 +7,8 @@ namespace Arkeum.Production.Presentation.World
     {
         [Header("Tiles")]
         [SerializeField] private Sprite floorSprite;
+        [SerializeField] private Sprite floorVariantSprite;
+        [SerializeField, Range(0f, 1f)] private float floorVariantChance = 0.3f;
         [SerializeField] private Color floorTint = new Color(0.16f, 0.13f, 0.14f);
         [SerializeField] private Sprite wallSprite;
         [SerializeField] private Color wallTint = new Color(0.08f, 0.08f, 0.09f);
@@ -46,6 +48,8 @@ namespace Arkeum.Production.Presentation.World
         [SerializeField] private Color exploredFogTint = new Color(0.45f, 0.45f, 0.45f, 0.65f);
 
         public Sprite FloorSprite => floorSprite;
+        public Sprite FloorVariantSprite => floorVariantSprite;
+        public float FloorVariantChance => floorVariantChance;
         public Color FloorTint => floorTint;
         public Sprite WallSprite => wallSprite;
         public Color WallTint => wallTint;

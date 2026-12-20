@@ -13,7 +13,8 @@ namespace Arkeum.Production.Presentation.World
             Sprite sprite,
             Color tint,
             string name,
-            int sortingOrder = 0)
+            int sortingOrder = 0,
+            float scale = 0.95f)
         {
             GameObject tile = new GameObject(name);
             tile.transform.SetParent(parent, false);
@@ -23,7 +24,7 @@ namespace Arkeum.Production.Presentation.World
             renderer.sprite = sprite != null ? sprite : GetSquareSprite();
             renderer.color = tint;
             renderer.sortingOrder = sortingOrder;
-            tile.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
+            tile.transform.localScale = new Vector3(scale, scale, 1f);
 
             return tile;
         }
