@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Text;
 using Arkeum.Production.Core;
 using Arkeum.Production.Gameplay.Actors;
@@ -17,7 +17,8 @@ namespace Arkeum.Production.Presentation.UI
         [SerializeField] private GameObject healthBar;
         [SerializeField] private Image healthPrefab;
         [SerializeField] private Sprite[] healthSprites; // 0=>Filled, 1=>Empty
-        private List<Image> healthImages;
+        [SerializeField] private RectTransform healthSlots;
+        private readonly List<Image> healthImages = new List<Image>();
 
         [Header("Cost")]
         [SerializeField] private TextMeshProUGUI goldText;
@@ -25,6 +26,7 @@ namespace Arkeum.Production.Presentation.UI
         [Header("Inventory")]
         [SerializeField] private Image inventoryImage;
         [SerializeField] private Image weaponIconImage;
+        [SerializeField] private GameObject timingIndicator;
         [SerializeField] private Sprite[] inventorySprites; // 0=>Normal, 1=>Active
         
         [Header("Top Status")]
@@ -77,9 +79,6 @@ namespace Arkeum.Production.Presentation.UI
                 preparedTargetToggle.onValueChanged.AddListener(OnPreparedTargetToggleChanged);
             }
 
-            // Init HP Component
-            TryInitializeHpList();
-
             Refresh();
         }
 
@@ -101,7 +100,6 @@ namespace Arkeum.Production.Presentation.UI
             if (runState != null)
             {
                 UpdateMaxHpUi();
-                UpdateCurrentHpUi();
             }
             
             UpdateGoldUi();
@@ -337,97 +335,41 @@ namespace Arkeum.Production.Presentation.UI
         }
 
         #region HP UI
-        private bool TryInitializeHpList()
-        {
-            if(healthBar == null)
-            {
-                Debug.LogWarning("[HudPresenter] HealthBar is Missing");
-                return false;
-            }
-
-            healthImages = new List<Image>();
-            foreach(var image in healthBar.GetComponentsInChildren<Image>())
-            {
-                healthImages.Add(image);
-            }
-            return true;
-        }
-
         public void UpdateMaxHpUi()
         {
-            if (boundRun == null || boundRun.Player == null)
-            {
-                Debug.LogWarning("[HudPresenter] Run Data is Not Valid");
+            if (boundRun?.Player == null || healthSlots == null || healthPrefab == null)
                 return;
-            }
-            if (healthBar == null)
+
+            int maxHp = boundRun.Player.Stats.MaxHp;
+            // Destroy is deferred until the end of the frame. Use the live list for sizing.
+            while (healthImages.Count > maxHp)
             {
-                Debug.LogWarning("[HudPresenter] Health Bar is Missing");
-                return;
-            }
-            if (healthImages == null)
-            {
-                if (!TryInitializeHpList())
-                {
-                    return;
-                }
+                int last = healthImages.Count - 1;
+                Image pip = healthImages[last];
+                healthImages.RemoveAt(last);
+                pip.gameObject.SetActive(false);
+                Destroy(pip.gameObject);
             }
 
-            //MAX HP ENSURE
-            int maxHp = boundRun.Player.Stats.MaxHp;
-            int curMaxHp = healthBar.transform.childCount;
-            
-            if (curMaxHp > maxHp)
+            while (healthImages.Count < maxHp)
             {
-                while (healthBar.transform.childCount > maxHp)
-                {
-                    Transform child = healthBar.transform.GetChild(healthBar.transform.childCount - 1);
-                    healthImages.Remove(child.GetComponent<Image>());
-                    Destroy(child.gameObject);
-                }
+                Image pip = Instantiate(healthPrefab, healthSlots);
+                pip.type = Image.Type.Simple;
+                pip.raycastTarget = false;
+                healthImages.Add(pip);
             }
-            else if (curMaxHp < maxHp)
-            {
-                while (healthBar.transform.childCount < maxHp)
-                {
-                    Image hp = Instantiate(healthPrefab, healthBar.transform);
-                    healthImages.Add(hp);
-                }
-            }
+
+            UpdateCurrentHpUi();
         }
 
         public void UpdateCurrentHpUi()
         {
-            if (boundRun == null || boundRun.Player == null)
-            {
-                Debug.LogWarning("[HudPresenter] Run Data is Not Valid");
+            if (boundRun?.Player == null || healthSprites == null || healthSprites.Length < 2)
                 return;
-            }
-            if(healthSprites == null || healthSprites.Length < 2)
-            {
-                Debug.LogWarning("[HudPresenter] HealthSprite is Missing");
-                return;
-            }
-            if (healthImages == null)
-            {
-                if (!TryInitializeHpList())
-                {
-                    return;
-                }
-            }
 
-            int curHp = boundRun.Player.CurrentHp;
+            int hp = boundRun.Player.CurrentHp;
             for (int i = 0; i < healthImages.Count; i++)
-            {
-                if (i <= curHp)
-                {
-                    healthImages[i].sprite = healthSprites[0];
-                }
-                else
-                {
-                    healthImages[i].sprite = healthSprites[1];
-                }
-            }
+                healthImages[i].sprite = healthSprites[i < hp ? 0 : 1];
         }
 
         public void ToggleHpUi(bool isOn)
@@ -467,6 +409,9 @@ namespace Arkeum.Production.Presentation.UI
             
             inventoryImage?.gameObject.SetActive(true);
             
+            if (timingIndicator != null && timingIndicator.activeSelf != boundRun.IsTimingModeEnabled)
+                timingIndicator.SetActive(boundRun.IsTimingModeEnabled);
+
             // 타이밍 UI Update
             if (inventoryImage != null && inventorySprites != null && inventorySprites.Length >= 2)
             {
