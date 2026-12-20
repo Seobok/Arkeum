@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using Arkeum.Production.Gameplay.Actors;
 using Arkeum.Production.Gameplay.Map;
@@ -15,7 +15,12 @@ namespace Arkeum.Production.Presentation.World
         private const int UnexploredFogSortingOrder = 100;
         private const int ExploredFogSortingOrder = 99;
 
+        [SerializeField] private HubArt hubArt;
         [SerializeField] private WorldVisualSet visualSet;
+
+        private Bounds hubBounds;
+        private bool snapHubCamera;
+        private Vector3 hubVelocity;
         [SerializeField] private GameObject shopShelfViewPrefab;
 
         private readonly List<GameObject> floorViews = new List<GameObject>();
@@ -84,6 +89,8 @@ namespace Arkeum.Production.Presentation.World
 
             CurrentMap = mapDefinition;
             CurrentRun = null;
+            snapHubCamera = true;
+            hubVelocity = Vector3.zero;
             HubPlayerPosition = hubPlayerPosition;
             MarkFloorDirtyIfMapChanged(mapDefinition);
         }
@@ -139,8 +146,11 @@ namespace Arkeum.Production.Presentation.World
             }
 
             // 허브 사용 View 새로고침
-            DrawMapMarkers(CurrentMap);
-            DrawHubMarkers();
+            if (hubArt?.pavilion == null)
+            {
+                DrawMapMarkers(CurrentMap);
+                DrawHubMarkers();
+            }
             RefreshHubPlayer();
             FollowHubPlayer();
         }
@@ -209,7 +219,17 @@ namespace Arkeum.Production.Presentation.World
             }
 
             ClearFloorViews();
-            DrawFloor(map);
+            if (CurrentRun == null && hubArt?.pavilion != null)
+            {
+                var art = new GameObject("Return Landing", typeof(Grid));
+                art.transform.SetParent(floorRoot, false);
+                hubBounds = art.AddComponent<HubEnvironment>().Build(hubArt, map);
+                floorViews.Add(art);
+            }
+            else
+            {
+                DrawFloor(map);
+            }
             renderedFloorMap = map;
         }
 
@@ -341,7 +361,29 @@ namespace Arkeum.Production.Presentation.World
                 GetPlayerIdleFrames(),
                 GetPlayerIdleFrameRate(),
                 20);
+            Transform player = actorViews["HubPlayer"].transform;
+            if (hubArt?.pavilion != null && player.Find("Player tile") == null)
+            {
+                player.localScale = Vector3.one;
+                AddHubFootprint(player);
+            }
             RemoveInactiveActorViews();
+        }
+
+        private void AddHubFootprint(Transform player)
+        {
+            // Keep the tile in world units even when the character sprite is scaled.
+            var tile = new GameObject("Player tile").transform;
+            tile.position = player.position;
+            tile.SetParent(player, true);
+            for (int i = 0; i < 4; i++)
+            {
+                var edge = viewFactory.CreateCell(tile, Vector2Int.zero, null,
+                    new Color(.36f, 1, .85f, .92f), "Tile edge", 16).transform;
+                bool vertical = i < 2;
+                edge.localPosition = (vertical ? Vector3.right : Vector3.up) * (i % 2 == 0 ? -.51f : .51f);
+                edge.localScale = vertical ? new Vector3(.045f, 1.06f, 1) : new Vector3(1.06f, .045f, 1);
+            }
         }
 
         private void RefreshRunActors()
@@ -747,6 +789,26 @@ namespace Arkeum.Production.Presentation.World
             }
 
             Vector3 targetPosition = cameraFollowTarget.position;
+            if (CurrentRun == null && hubArt?.pavilion != null)
+            {
+                float aspect = mainCamera.aspect;
+                // Scale one source pixel to a whole number of screen pixels on portrait displays.
+                int zoom = Mathf.Max(1, Mathf.RoundToInt(mainCamera.pixelWidth / (11f * 16)));
+                float halfHeight = Mathf.Min(13f, 9.5f / aspect, mainCamera.pixelHeight / (32f * zoom));
+                float halfWidth = halfHeight * aspect;
+                mainCamera.orthographicSize = halfHeight;
+                var center = new Vector3(targetPosition.x, targetPosition.y + 1.25f, CameraZ);
+                if (!snapHubCamera)
+                    center = Vector3.SmoothDamp(lastCameraBasePosition, center, ref hubVelocity, .13f);
+                snapHubCamera = false;
+                center.x = Mathf.Clamp(center.x, hubBounds.min.x + halfWidth, hubBounds.max.x - halfWidth);
+                center.y = Mathf.Clamp(center.y, hubBounds.min.y + halfHeight, hubBounds.max.y - halfHeight);
+                MoveCameraTo(center);
+                // Snap only the render position so rounding cannot stall SmoothDamp.
+                mainCamera.transform.position = new Vector3(Mathf.Round(center.x * 16) / 16,
+                    Mathf.Round(center.y * 16) / 16, CameraZ);
+                return;
+            }
             MoveCameraTo(new Vector3(targetPosition.x, targetPosition.y, CameraZ));
         }
 

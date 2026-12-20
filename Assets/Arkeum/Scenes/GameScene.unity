@@ -3658,6 +3658,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f5fff61512f7f046b3bf67532dd992c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Presentation.UI.HudPresenter
+  hubTitle: {fileID: 21300000, guid: 74078e96cde64155a1862e1bf23913f3, type: 3}
+  hubMini: {fileID: 21300000, guid: 402e2a73c9a343b5bbe32641b93c67e0, type: 3}
+  hubScroll: {fileID: 21300000, guid: b4d77037d4324b24a9834ead96906a69, type: 3}
   healthBar: {fileID: 690877302}
   healthPrefab: {fileID: 49832311460963479, guid: 84d58930728050041bd767f25e8fae94, type: 3}
   healthSprites:
@@ -3696,6 +3699,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a089dbb5ba402c4398751cc63efa9c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Presentation.World.WorldPresenter
+  hubArt:
+    bank: {fileID: 21300000, guid: 59959a46bb664c75ba29d13fc138b6e0, type: 3}
+    pier: {fileID: 21300000, guid: 0c119e94a100499a82da05ebad91da68, type: 3}
+    stair: {fileID: 21300000, guid: 4ca3d269238c44b7aff1593f49a60220, type: 3}
+    altar: {fileID: 21300000, guid: bc001fb75f0c460b976c0608927fa49f, type: 3}
+    bell: {fileID: 21300000, guid: 4fab918038314390ad991d53a8c638ea, type: 3}
+    blossom: {fileID: 21300000, guid: 84ce9adc89444a0799cda2d03e992843, type: 3}
+    bush: {fileID: 21300000, guid: 4f840095053c4d1780441fd47fb2b7cd, type: 3}
+    crest: {fileID: 21300000, guid: 0effde89a2dc4bfe9a1cc9f173228368, type: 3}
+    ferry: {fileID: 21300000, guid: 90a1a6d573724ddb84b45f05d380255b, type: 3}
+    fire: {fileID: 21300000, guid: 7c2f11c1c4444c57870631e906b1aa61, type: 3}
+    forge: {fileID: 21300000, guid: d3a3bb60c4204a8c82c17e0acb4abccd, type: 3}
+    gate: {fileID: 21300000, guid: fec8cfb6a1234748b0d3f0bbe1f3264b, type: 3}
+    grass: {fileID: 21300000, guid: 87050280a9374c61b2ec0db2707b0ded, type: 3}
+    lantern: {fileID: 21300000, guid: be5b4ca585234de485b469e80b1c033d, type: 3}
+    library: {fileID: 21300000, guid: cd3c3ef5217c4abe84a0fce06cccd499, type: 3}
+    light: {fileID: 21300000, guid: 17dc75b4f6b14df6a55eb84942ef684e, type: 3}
+    lotus: {fileID: 21300000, guid: 3eb07398855643d8aa0a410444745bfd, type: 3}
+    memorial: {fileID: 21300000, guid: df88d0ade1e14610a86d9171f1746178, type: 3}
+    pavilion: {fileID: 21300000, guid: e05e10dfa1e14f59ab5efbc4a58e0859, type: 3}
+    petal: {fileID: 21300000, guid: 38e25e7e7b1a41f6bfb7fe0e30aa4b1b, type: 3}
+    pine: {fileID: 21300000, guid: 76f8d80ca3244625b859848cd7303c7b, type: 3}
+    pixel: {fileID: 21300000, guid: c8e5f6804e7a4b678d2ce59dd44d5761, type: 3}
+    rocks: {fileID: 21300000, guid: e204daab48a44619a47c249b169820cf, type: 3}
+    shop: {fileID: 21300000, guid: 598ac13b4ef7467fad92c52bebbee71c, type: 3}
+    shrine: {fileID: 21300000, guid: dea0305a16cf422e9a0e0ed5d136822c, type: 3}
+    slate:
+    - {fileID: 21300000, guid: 18fa30e2fb764f758c9eb119efb3c150, type: 3}
+    - {fileID: 21300000, guid: 51a08c5d850d4b47ac69716cd2eeecfa, type: 3}
+    - {fileID: 21300000, guid: 66b474a71e754ff2ac46790ffd7e8895, type: 3}
+    soil: {fileID: 21300000, guid: 190dea97628b42c499766ced635669ab, type: 3}
+    water:
+    - {fileID: 21300000, guid: 17bc190357544737875ba5eefc345b99, type: 3}
+    - {fileID: 21300000, guid: 000971968db0426e8b2119cb55f6f29a, type: 3}
+    - {fileID: 21300000, guid: 866571dce89c49c8ba2a9f0b3ffb8a2a, type: 3}
+    - {fileID: 21300000, guid: 0c6aff82dc0943729256599e31b14d2e, type: 3}
+    - {fileID: 21300000, guid: f341c03a6c9044ef89beb8ceabc1593e, type: 3}
+    - {fileID: 21300000, guid: eca906120da74728a49f935e5cb3324d, type: 3}
   visualSet: {fileID: 11400000, guid: 091e989b15abe474bbc36d4af0129262, type: 2}
   shopShelfViewPrefab: {fileID: 7337574373789659787, guid: 3474a0caa13179e42beb1f409caca7f6, type: 3}
 --- !u!114 &1366012100

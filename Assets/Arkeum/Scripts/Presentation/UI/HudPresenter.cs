@@ -13,6 +13,14 @@ namespace Arkeum.Production.Presentation.UI
 {
     public sealed class HudPresenter : MonoBehaviour
     {
+        [Header("Hub")]
+        [SerializeField] private Sprite hubTitle;
+        [SerializeField] private Sprite hubMini;
+        [SerializeField] private Sprite hubScroll;
+        private HubMapView hubMap;
+        public bool IsMapOpen => hubMap != null && hubMap.Expanded;
+        public void CloseMap() => hubMap?.Close();
+
         [Header("Health")] 
         [SerializeField] private GameObject healthBar;
         [SerializeField] private Image healthPrefab;
@@ -85,6 +93,9 @@ namespace Arkeum.Production.Presentation.UI
         // UI가 초기화 될 때 사용 (런을 시작 / 허브로 귀환 등)
         public void BindRun(RunState runState)
         {
+            if (runState == null && hubMap == null && hubMini != null && hubScroll != null)
+                hubMap = new HubMapView((RectTransform)healthBar.transform.parent, hubTitle, hubMini, hubScroll);
+            hubMap?.SetVisible(runState == null);
             boundRun = runState;
             boundProfile = gameDirector?.ActiveProfile;
             boundPlayer = boundRun?.Player;
@@ -241,6 +252,8 @@ namespace Arkeum.Production.Presentation.UI
             HasRequiredReferences();
             bool inRun = gameDirector.CurrentState == GameState.InRun || gameDirector.CurrentState == GameState.TimingChallenge;
             WorldPresenter worldPresenter = gameDirector.Services?.WorldPresenter;
+            if (gameDirector.CurrentState == GameState.Hub && worldPresenter != null)
+                hubMap?.Refresh(worldPresenter);
             shopOfferPopupPresenter?.Refresh(
                 boundRunController,
                 boundProfile != null ? boundProfile.Gold : 0,
@@ -402,8 +415,6 @@ namespace Arkeum.Production.Presentation.UI
             if (boundRun == null)
             {
                 inventoryImage?.gameObject.SetActive(false);
-                
-                Debug.LogWarning("[HudPresenter] Run Data is Not Valid");
                 return;
             }
             

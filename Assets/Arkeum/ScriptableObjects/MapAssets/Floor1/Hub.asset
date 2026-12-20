@@ -12,18 +12,189 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a59830122aa232f4f9df6c261d6faae8, type: 3}
   m_Name: Hub
   m_EditorClassIdentifier: Assembly-CSharp::Arkeum.Production.Gameplay.Map.MapAsset
-  EditorMin: {x: -8, y: -5}
-  EditorMax: {x: 16, y: 5}
-  PlayerSpawn: {x: 0, y: 0}
+  EditorMin: {x: -9, y: -13}
+  EditorMax: {x: 9, y: 13}
+  PlayerSpawn: {x: 0, y: -9}
   FloorExitPosition: {x: 0, y: 0}
-  DungeonEntrancePosition: {x: 3, y: 0}
+  DungeonEntrancePosition: {x: 4, y: -9}
   TemporaryWeaponSpawns: []
   EnemySpawns: []
   Cells:
-  - Position: {x: 1, y: 0}
+  - Position: {x: -2, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: -9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -6}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -6}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -6}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -5}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -5}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -5}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: -4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: -3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: -2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: -1}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: 0}
     Walkable: 1
     Depth: 1
   - Position: {x: -1, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 0}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 1}
     Walkable: 1
     Depth: 1
   - Position: {x: -2, y: 1}
@@ -41,88 +212,160 @@ MonoBehaviour:
   - Position: {x: 2, y: 1}
     Walkable: 1
     Depth: 1
-  - Position: {x: 2, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 1, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 0, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -1, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -2, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -3, y: 1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -3, y: 0}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -3, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -3, y: -2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -2, y: -2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 2, y: -2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 3, y: -2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 3, y: -1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 3, y: 0}
-    Walkable: 1
-    Depth: 1
   - Position: {x: 3, y: 1}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 3, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 2, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 1, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -1, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -2, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 0, y: 2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: -2, y: 0}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 0, y: -2}
-    Walkable: 1
-    Depth: 1
-  - Position: {x: 2, y: 0}
     Walkable: 1
     Depth: 1
   - Position: {x: -3, y: 2}
     Walkable: 1
     Depth: 1
-  - Position: {x: 0, y: 0}
+  - Position: {x: -2, y: 2}
     Walkable: 1
     Depth: 1
-  - Position: {x: -1, y: -2}
+  - Position: {x: -1, y: 2}
     Walkable: 1
     Depth: 1
-  - Position: {x: 1, y: -2}
+  - Position: {x: 0, y: 2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: 2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: 2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 2}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 3}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 4, y: 4}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: 5}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 4, y: 5}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: 6}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 4, y: 6}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: 7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 4, y: 7}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -6, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -5, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -4, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 4, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 5, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 6, y: 8}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 9}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 10}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 10}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 11}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 11}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -3, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -2, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: -1, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 1, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 2, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 3, y: 12}
+    Walkable: 1
+    Depth: 1
+  - Position: {x: 0, y: 13}
     Walkable: 1
     Depth: 1
   Doors: []

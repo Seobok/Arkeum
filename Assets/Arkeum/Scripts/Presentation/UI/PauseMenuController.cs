@@ -42,6 +42,12 @@ namespace Arkeum.Production.Presentation.UI
                 return;
             }
 
+            if (TryGetComponent(out HudPresenter hud) && hud.IsMapOpen)
+            {
+                hud.CloseMap();
+                return;
+            }
+
             if (isShowingSettings)
             {
                 ShowPauseMenu();

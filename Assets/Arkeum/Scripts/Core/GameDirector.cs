@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Arkeum.Production.Gameplay.Actors;
 using Arkeum.Production.Gameplay.Interaction;
 using Arkeum.Production.Gameplay.Map;
@@ -200,6 +200,12 @@ namespace Arkeum.Production.Core
         // HUB 인풋
         private void UpdateHubInput()
         {
+            if (Services.HudPresenter.IsMapOpen || Time.timeScale == 0)
+            {
+                Services.InputReader.TryGetMoveDirection(out _);
+                return;
+            }
+
             // 방향키 입력 확인
             if (!Services.InputReader.TryGetMoveDirection(out Vector2Int direction))
             {
