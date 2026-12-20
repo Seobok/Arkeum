@@ -2,6 +2,7 @@ using System;
 using Arkeum.Production.Infrastructure.Settings;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace Arkeum.Production.Presentation.UI
 {
@@ -11,6 +12,7 @@ namespace Arkeum.Production.Presentation.UI
         [Header("Panel")]
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private Button backButton;
+        [SerializeField] private ScrollRect settingsScroll;
 
         [Header("Sound")]
         [SerializeField] private Slider masterVolumeSlider;
@@ -72,6 +74,11 @@ namespace Arkeum.Production.Presentation.UI
             }
 
             RefreshUi();
+            if (settingsScroll != null)
+            {
+                settingsScroll.StopMovement();
+                settingsScroll.verticalNormalizedPosition = 1f;
+            }
         }
 
         public void Close()
@@ -225,7 +232,11 @@ namespace Arkeum.Production.Presentation.UI
 
         private static void SetSlider(Slider slider, float value)
         {
-            slider?.SetValueWithoutNotify(value);
+            if (slider == null) return;
+            slider.SetValueWithoutNotify(value);
+            var percent = slider.GetComponentInChildren<TMP_Text>(true);
+            if (percent != null)
+                percent.SetText("{0}%", Mathf.RoundToInt(slider.value * 100f));
         }
 
         private static void SetToggle(Toggle toggle, bool value)
