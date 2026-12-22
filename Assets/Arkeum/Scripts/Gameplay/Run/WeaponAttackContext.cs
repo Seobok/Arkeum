@@ -14,5 +14,7 @@ namespace Arkeum.Production.Gameplay.Run
         public Vector2Int WeaponOffset;
         public int AttackPower;
         public TimingAttackResult TimingResult;
+        public bool IsDoubleSlash => Weapon != null && Weapon.Style == WeaponStyle.Jangdo &&
+            TimingResult.Attempted && TimingResult.Grade == TimingResultGrade.Success;
     }
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   entries:
   - Weapon: {fileID: 11400000, guid: 21dd2760466112a44aebbc899378610d, type: 2}
     Price: 1
-    Description: 만피 적 +1 · 일침 처치 시 추가타
+    Description: 만피 적 +1 · 이연참 2연타 (방어력 1회 적용)
   - Weapon: {fileID: 11400000, guid: 40f26cd0bdd49294989e0a4a09f9ec84, type: 2}
     Price: 3
     Description: 직선 2칸 끝 +1 · 관혼격 3칸

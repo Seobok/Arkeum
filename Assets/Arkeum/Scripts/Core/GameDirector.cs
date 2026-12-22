@@ -185,7 +185,7 @@ namespace Arkeum.Production.Core
                 lostResultLines,
                 keptResultLines);
 
-            // 클리어 UI (TEXT) / 다른 방식으로 수정 예정
+            // 클리어 UI
             Services.HudPresenter.SetRunResult(lostResultLines, keptResultLines);
             Services.HudPresenter.SetMessage(CurrentRunController.CurrentRun.EndReason == RunEndReason.Death
                 ? "Death is not the end, only the start of reckoning."
@@ -334,8 +334,10 @@ namespace Arkeum.Production.Core
             CompleteHandledRunAction(playerHpBeforeAction);
         }
 
+        //플레이어의 행동이 끝나고 난 후 처리
         private void CompleteHandledRunAction(int playerHpBeforeAction)
         {
+            //효과음 및 사운드
             Services.AudioCueService.PlayRunActionFeedback(CurrentRunController.LastActionFeedback);
             bool playerDamaged = DidCurrentRunPlayerHpDecrease(playerHpBeforeAction);
             if (playerDamaged)
@@ -343,8 +345,9 @@ namespace Arkeum.Production.Core
                 Services.AudioCueService.PlayPlayerHit();
             }
 
+            //이펙트
             Services.WorldPresenter.Refresh();
-            Services.WorldPresenter.PlayEnemyDamageEffects(CurrentRunController.DamagedEnemyCells);
+            Services.WorldPresenter.PlayEnemyDamageEffects(CurrentRunController.DamagedEnemyCells, CurrentRunController.DoubleSlashCell);
             if (playerDamaged)
             {
                 Services.WorldPresenter.PlayPlayerDamageFeedback();
@@ -352,6 +355,7 @@ namespace Arkeum.Production.Core
 
             Services.HudPresenter.SetMessage(CurrentRunController.LastMessage);
 
+            //만약 런이 끝났다면 결과 호출 / 다음 층 진행
             if (CurrentRunController.CurrentRun.EndReason != RunEndReason.None)
             {
                 if (CurrentRunController.CurrentRun.EndReason == RunEndReason.FloorClear && TryAdvanceToNextFloor())

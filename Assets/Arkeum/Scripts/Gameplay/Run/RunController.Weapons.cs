@@ -95,6 +95,7 @@ namespace Arkeum.Production.Gameplay.Run
                 }
 
                 int damage = combatSystem.ResolvePlayerAttack(CurrentRun, CurrentRun.Player, enemy, hit);
+                if (hit.IsDoubleSlash) DoubleSlashCell = enemy.GridPosition;
                 RecordHit(enemy, damage);
                 if (style == WeaponStyle.Museon && enemy.IsAlive && enemy.EnemyDefinition?.IsBoss != true)
                 {
@@ -109,17 +110,6 @@ namespace Arkeum.Production.Gameplay.Run
             }
 
             if (!success) return;
-            if (style == WeaponStyle.Jangdo && !first.Defender.IsAlive)
-            {
-                var follow = new List<WeaponAttackContext>();
-                foreach (var offset in FollowUpOffsets)
-                {
-                    AddTarget(follow, first.Weapon, facing, offset);
-                    if (follow.Count == 0) continue;
-                    ResolveWeaponHits(follow);
-                    break;
-                }
-            }
             if (style == WeaponStyle.Hwando)
             {
                 Vector2Int behind = first.Defender.GridPosition + facing;
@@ -133,8 +123,6 @@ namespace Arkeum.Production.Gameplay.Run
 
         private static readonly Vector2Int[] CardinalSteps =
             { Vector2Int.right, Vector2Int.up, Vector2Int.down, Vector2Int.left };
-        private static readonly Vector2Int[] FollowUpOffsets =
-            { new Vector2Int(2, 0), Vector2Int.up, Vector2Int.down, Vector2Int.left };
 
         private void Ignite(Vector2Int cell)
         {

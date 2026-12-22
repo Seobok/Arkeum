@@ -45,6 +45,7 @@ namespace Arkeum.Production.Core
             mobileGameplayControls = GetComponent<MobileGameplayControls>();
         }
 
+        // 게임 실행에 필요한 객체 생성 및 초기화
         private void Awake()
         {
             GameSettingsService.Initialize();
@@ -91,27 +92,17 @@ namespace Arkeum.Production.Core
                 return;
             }
 
-            //씬 오브젝트 초기화
             worldPresenter.Initialize();
-
-            //HUD UI 초기화
             hudPresenter.Initialize(gameDirector);
-
-            //타이밍 기능 팝업 관련 UI 초기화
             timingPopupPresenter.Initialize();
-
-            // 결과 화면 초기화 및 Continue 버튼 연결
             resultScreenPresenter.Initialize(gameDirector);
-
-            //게임 디렉터 초기화 (게임 진입)
             ServiceRegistry services = BuildServices();
             SaveGameData loadedGame = null;
-            if (SaveGameLaunchContext.TryConsumeLoadRequest(out int slotNumber) &&
-                !services.SaveGameService.TryLoad(slotNumber, out loadedGame, out string loadError))
+            if (SaveGameLaunchContext.TryConsumeLoadRequest(out int slotNumber) 
+                && !services.SaveGameService.TryLoad(slotNumber, out loadedGame, out string loadError))
             {
                 Debug.LogWarning($"[GameBootstrap] Could not load slot {slotNumber}: {loadError}");
             }
-
             SaveProfile profile = loadedGame?.Profile ?? new SaveProfile();
             gameDirector.Initialize(services, profile, loadedGame);
             mobileGameplayControls.Initialize(gameDirector, services.InputReader);

@@ -33,8 +33,13 @@ namespace Arkeum.Production.Presentation.UI
 
             gameDirector = director;
             inputReader = reader;
-            FindButtons();
 
+            if (rightButton == null || upButton == null || downButton == null || leftButton == null ||
+                 timingButton == null)
+            {
+                FindButtons();
+            }
+            
             Bind(timingButton, HandleTimingButton);
             Bind(upButton, MoveUp);
             Bind(downButton, MoveDown);

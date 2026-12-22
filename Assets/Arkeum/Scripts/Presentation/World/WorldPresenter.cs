@@ -165,7 +165,7 @@ namespace Arkeum.Production.Presentation.World
             ShowEnemyPreparedTargetMarkers = show;
         }
 
-        public void PlayEnemyDamageEffects(IReadOnlyList<Vector2Int> damagedCells)
+        public void PlayEnemyDamageEffects(IReadOnlyList<Vector2Int> damagedCells, Vector2Int? doubleSlashCell = null)
         {
             if (damagedCells == null || damagedCells.Count == 0)
             {
@@ -195,6 +195,8 @@ namespace Arkeum.Production.Presentation.World
                     30,
                     GetEnemyDamageEffectFrameRate(),
                     GetEnemyDamageEffectScale());
+                if (doubleSlashCell == cell)
+                    StartCoroutine(PlaySecondSlash(cell, CurrentMap, CurrentRun.PlayerTurnCount));
                 playedAnyEffect = true;
             }
 
@@ -202,6 +204,17 @@ namespace Arkeum.Production.Presentation.World
             {
                 PlayDamageScreenShake();
             }
+        }
+
+        private IEnumerator PlaySecondSlash(Vector2Int cell, MapDefinition map, int turn)
+        {
+            yield return new WaitForSeconds(.11f);
+            if (CurrentMap != map || CurrentRun?.PlayerTurnCount != turn || markerRoot == null || !IsRunCellVisible(cell))
+                yield break;
+
+            var effect = viewFactory.CreateDamageEffect(markerRoot, cell, GetEnemyDamageEffectFrames(),
+                GetEnemyDamageEffectTint(), "DoubleSlash", 31, GetEnemyDamageEffectFrameRate(), GetEnemyDamageEffectScale());
+            effect.GetComponent<SpriteRenderer>().flipX = true;
         }
 
         public void PlayPlayerDamageFeedback()

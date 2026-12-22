@@ -26,6 +26,7 @@ namespace Arkeum.Production.Gameplay.Run
         public RunState CurrentRun { get; private set; }
         public string LastMessage { get; private set; } = string.Empty;
         public RunActionFeedback LastActionFeedback { get; private set; }
+        public Vector2Int? DoubleSlashCell { get; private set; }
         public IReadOnlyList<Vector2Int> DamagedEnemyCells => damagedEnemyCells;
 
         public RunController(
@@ -73,6 +74,7 @@ namespace Arkeum.Production.Gameplay.Run
         {
             LastActionFeedback = RunActionFeedback.None;
             damagedEnemyCells.Clear();
+            DoubleSlashCell = null;
             if (CurrentRun?.Player == null)
             {
                 return PlayerActionResultType.NotHandled;
@@ -178,6 +180,7 @@ namespace Arkeum.Production.Gameplay.Run
         {
             LastActionFeedback = RunActionFeedback.None;
             damagedEnemyCells.Clear();
+            DoubleSlashCell = null;
             TimingSession session = timingService?.CurrentSession;
             IReadOnlyList<WeaponAttackContext> attackContexts = session?.AttackContexts;
             if (attackContexts == null || attackContexts.Count == 0 || CurrentRun?.Player == null)
@@ -312,6 +315,7 @@ namespace Arkeum.Production.Gameplay.Run
 
             LastActionFeedback = RunActionFeedback.None;
             damagedEnemyCells.Clear();
+            DoubleSlashCell = null;
             SetMessage("You wait and listen.");
             ConsumeTurn();
         }

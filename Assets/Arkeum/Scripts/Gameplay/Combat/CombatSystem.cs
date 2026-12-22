@@ -33,6 +33,17 @@ namespace Arkeum.Production.Gameplay.Combat
                 return 0;
             }
 
+            if (attackContext?.IsDoubleSlash == true)
+            {
+                // 이연참 replaces the timing multiplier. Resolve defense and minimum damage once.
+                int total = damageResolver.ResolveDamage(attackPower * 2, defender.Stats.Defense);
+                int first = (total + 1) / 2;
+                ApplyDamage(defender, first);
+                if (defender.IsAlive && total > first)
+                    ApplyDamage(defender, total - first);
+                return total;
+            }
+
             attackPower = ApplyTimingResult(attackContext, attackPower);
 
             // 데미지 적용
